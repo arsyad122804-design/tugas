@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLID Architecture Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .portfolio-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .portfolio-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .portfolio-item:last-child {
+            border-bottom: none;
+        }
+        
+        .portfolio-value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        button {
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .console {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            max-height: 400px;
+            overflow-y: auto;
+            color: #00ff00;
+        }
+        
+        .console-line {
+            margin-bottom: 5px;
+        }
+        
+        .success { color: #00ff00; }
+        .error { color: #ff0000; }
+        .info { color: #00bfff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 SOLID Architecture Test</h1>
+        
+        <!-- Portfolio Display -->
+        <div class="portfolio-card">
+            <h2>💼 Portfolio</h2>
+            <div class="portfolio-item">
+                <span class="portfolio-label">Total Balance</span>
+                <span class="portfolio-value" id="portfolioTotal">$0.00</span>
+            </div>
+            <div class="portfolio-item">
+                <span class="portfolio-label">💵 Available Cash</span>
+                <span class="portfolio-value" id="portfolioCash">$0.00</span>
+            </div>
+            <div class="portfolio-item">
+                <span class="portfolio-label">📊 Invested Amount</span>
+                <span class="portfolio-value" id="portfolioInvested">$0.00</span>
+            </div>
+        </div>
+
+        <!-- Holdings Display -->
+        <div class="portfolio-card">
+            <div id="holdingsContainer"></div>
+        </div>
+        
+        <!-- Controls -->
+        <div class="controls">
+            <button onclick="testDeposit()">💰 Deposit $1000</button>
+            <button onclick="testBuy()">🛒 Buy 0.1 BTC</button>
+            <button onclick="testSell()">💸 Sell 0.05 BTC</button>
+            <button onclick="testWithdraw()">🏦 Withdraw $500</button>
+            <button onclick="showPortfolio()">📊 Show Portfolio</button>
+            <button onclick="showHoldings()">📈 Show Holdings</button>
+            <button onclick="runTests()">🧪 Run Tests</button>
+            <button onclick="clearConsole()">🗑️ Clear Console</button>
+        </div>
+        
+        <!-- Console -->
+        <div class="portfolio-card">
+            <h2>📟 Console</h2>
+            <div class="console" id="console">
+                <div class="console-line info">✅ SOLID Architecture loaded</div>
+                <div class="console-line info">💡 Click buttons above to test functionality</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SOLID Architecture Scripts -->
+    <!-- Models -->
+    <script src="js/models/Portfolio.js"></script>
+    <script src="js/models/Holdings.js"></script>
+
+    <!-- Services -->
+    <script src="js/services/StorageService.js"></script>
+    <script src="js/services/PriceService.js"></script>
+    <script src="js/services/PortfolioService.js"></script>
+
+    <!-- UI -->
+    <script src="js/ui/PortfolioView.js"></script>
+    <script src="js/ui/HoldingsView.js"></script>
+
+    <!-- Controllers -->
+    <script src="js/controllers/TradingController.js"></script>
+
+    <!-- Tests -->
+    <script src="js/tests/test.js"></script>
+
+    <!-- App -->
+    <script>
+        // Sample crypto data
+        const cryptoData = [
+            { symbol: 'BTC', name: 'Bitcoin', price: 50000 },
+            { symbol: 'ETH', name: 'Ethereum', price: 3000 },
+            { symbol: 'SOL', name: 'Solana', price: 100 },
+            { symbol: 'ADA', name: 'Cardano', price: 0.5 }
+        ];
+    </script>
+    <script src="js/app.js"></script>
+
+    <!-- Test Functions -->
+    <script>
+        function log(message, type = 'info') {
+            const console = document.getElementById('console');
+            const line = document.createElement('div');
+            line.className = `console-line ${type}`;
+            line.textContent = message;
+            console.appendChild(line);
+            console.scrollTop = console.scrollHeight;
+        }
+
+        function testDeposit() {
+            const result = app.deposit(1000, 'BCA');
+            if (result.success) {
+                log('✅ ' + result.message, 'success');
+            } else {
+                log('❌ ' + result.message, 'error');
+            }
+        }
+
+        function testBuy() {
+            const result = app.buy('BTC', 0.1);
+            if (result.success) {
+                log('✅ ' + result.message, 'success');
+            } else {
+                log('❌ ' + result.message, 'error');
+            }
+        }
+
+        function testSell() {
+            const result = app.sell('BTC', 0.05);
+            if (result.success) {
+                log('✅ ' + result.message, 'success');
+            } else {
+                log('❌ ' + result.message, 'error');
+            }
+        }
+
+        function testWithdraw() {
+            const result = app.withdraw(500, 'Dana');
+            if (result.success) {
+                log('✅ ' + result.message, 'success');
+            } else {
+                log('❌ ' + result.message, 'error');
+            }
+        }
+
+        function showPortfolio() {
+            const portfolio = app.getPortfolio();
+            log('📊 Portfolio:', 'info');
+            log(`   Total Balance: $${portfolio.totalBalance.toFixed(2)}`, 'info');
+            log(`   Available Cash: $${portfolio.availableCash.toFixed(2)}`, 'info');
+            log(`   Invested Amount: $${portfolio.investedAmount.toFixed(2)}`, 'info');
+        }
+
+        function showHoldings() {
+            const holdings = app.getHoldings();
+            log('📈 Holdings:', 'info');
+            for (const [symbol, holding] of Object.entries(holdings)) {
+                log(`   ${symbol}: ${holding.amount} @ $${holding.avgPrice.toFixed(2)}`, 'info');
+            }
+            if (Object.keys(holdings).length === 0) {
+                log('   No holdings yet', 'info');
+            }
+        }
+
+        function clearConsole() {
+            document.getElementById('console').innerHTML = '';
+            log('✅ Console cleared', 'info');
+        }
+
+        // Override console.log for tests
+        const originalLog = console.log;
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            log(args.join(' '), 'info');
+        };
+
+        const originalError = console.error;
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            log(args.join(' '), 'error');
+        };
+
+        // Initialize message
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                log('🎉 App initialized successfully!', 'success');
+                log('💡 Try depositing money first, then buy some crypto!', 'info');
+            }, 500);
+        });
+    </script>
+</body>
+</html>

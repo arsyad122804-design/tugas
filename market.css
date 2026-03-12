@@ -1,0 +1,635 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0f0f0f;
+    color: white;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navbar */
+.navbar {
+    background: #1a1a1a;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    display: block;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #999;
+    font-weight: 600;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.nav-menu a.active,
+.nav-menu a:hover {
+    color: #0ea5e9;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-masuk {
+    padding: 10px 25px;
+    text-decoration: none;
+    color: #0ea5e9;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: all 0.3s;
+}
+
+.btn-masuk:hover {
+    background: rgba(14, 165, 233, 0.1);
+}
+
+.btn-daftar {
+    padding: 10px 25px;
+    background: #0ea5e9;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: all 0.3s;
+}
+
+.btn-daftar:hover {
+    background: #0284c7;
+    transform: translateY(-2px);
+}
+
+/* Market Container */
+.market-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.market-header {
+    margin-bottom: 30px;
+}
+
+.market-header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.market-header p {
+    color: #999;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+/* Search Container */
+.search-container {
+    position: relative;
+    max-width: 500px;
+    margin-top: 20px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 15px 50px 15px 20px;
+    background: #252525;
+    border: 2px solid #333;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #0ea5e9;
+    background: #2a2a2a;
+}
+
+.search-input::placeholder {
+    color: #666;
+}
+
+.search-icon {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    pointer-events: none;
+}
+
+/* Portfolio Section */
+.portfolio-section {
+    margin-bottom: 30px;
+}
+
+.portfolio-card {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.portfolio-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+}
+
+.portfolio-label {
+    color: #94a3b8;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.portfolio-value {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.portfolio-value.cash {
+    color: #10b981;
+    text-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+}
+
+.portfolio-value.invested {
+    color: #0ea5e9;
+    text-shadow: 0 0 15px rgba(14, 165, 233, 0.3);
+}
+
+.portfolio-divider {
+    height: 1px;
+    background: rgba(148, 163, 184, 0.2);
+    margin: 5px 0;
+}
+
+.btn-deposit {
+    width: 100%;
+    margin-top: 15px;
+    padding: 15px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-deposit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(16, 185, 129, 0.4);
+}
+
+/* Modal Deposit */
+.modal-deposit {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-deposit.active {
+    display: flex;
+}
+
+.modal-deposit-content {
+    background: #1a1a1a;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-deposit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #333;
+    position: sticky;
+    top: 0;
+    background: #1a1a1a;
+    z-index: 10;
+}
+
+.modal-deposit-header h2 {
+    font-size: 24px;
+    color: white;
+}
+
+.btn-close-deposit {
+    background: none;
+    border: none;
+    color: #8b93a7;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Deposit Tabs */
+.deposit-tabs {
+    display: flex;
+    gap: 10px;
+    padding: 15px 20px;
+    background: #1a1a1a;
+    border-bottom: 1px solid #333;
+}
+
+.deposit-tab {
+    flex: 1;
+    padding: 12px;
+    background: #252525;
+    border: none;
+    border-radius: 10px;
+    color: #8b93a7;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.deposit-tab.active {
+    background: #10b981;
+    color: white;
+}
+
+.modal-deposit-body {
+    padding: 20px;
+}
+
+.modal-deposit-body.hidden {
+    display: none;
+}
+
+/* Payment Section */
+.payment-section {
+    margin-bottom: 25px;
+}
+
+.payment-section h3 {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.payment-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.payment-btn {
+    padding: 15px;
+    background: #252525;
+    border: 2px solid #333;
+    border-radius: 10px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.payment-btn:hover {
+    background: #2a2a2a;
+    border-color: #10b981;
+    transform: translateY(-2px);
+}
+
+.payment-btn.selected {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: #10b981;
+}
+
+.payment-icon {
+    font-size: 24px;
+}
+
+/* Amount Section */
+.amount-section {
+    margin-top: 25px;
+}
+
+.amount-section label {
+    display: block;
+    color: #8b93a7;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.info-text {
+    color: #8b93a7;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.deposit-input {
+    width: 100%;
+    padding: 15px;
+    background: #252525;
+    border: 2px solid #333;
+    border-radius: 10px;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    outline: none;
+}
+
+.deposit-input:focus {
+    border-color: #10b981;
+}
+
+.btn-confirm-deposit {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-confirm-deposit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(16, 185, 129, 0.4);
+}
+
+/* Market Table */
+.market-table-wrapper {
+    background: #1a1a1a;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.market-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.market-table thead {
+    background: #252525;
+}
+
+.market-table th {
+    padding: 20px 15px;
+    text-align: left;
+    font-weight: 600;
+    color: #999;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.market-table th:first-child {
+    padding-left: 30px;
+}
+
+.market-table tbody tr {
+    border-bottom: 1px solid #252525;
+    transition: all 0.3s;
+}
+
+.market-table tbody tr:hover {
+    background: #252525;
+}
+
+.market-table td {
+    padding: 20px 15px;
+    font-size: 15px;
+}
+
+.market-table td:first-child {
+    padding-left: 30px;
+}
+
+/* Star Icon */
+.star-icon {
+    color: #666;
+    cursor: pointer;
+    font-size: 18px;
+    transition: color 0.3s;
+}
+
+.star-icon:hover,
+.star-icon.active {
+    color: #fbbf24;
+}
+
+/* Coin Info */
+.coin-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.coin-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.coin-name {
+    display: flex;
+    flex-direction: column;
+}
+
+.coin-name strong {
+    font-size: 16px;
+    margin-bottom: 2px;
+}
+
+.coin-name span {
+    color: #666;
+    font-size: 13px;
+}
+
+.buy-badge {
+    background: #0ea5e9;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+/* Price */
+.price {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+/* Change Percentage */
+.change {
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.change.positive {
+    color: #10b981;
+}
+
+.change.negative {
+    color: #ef4444;
+}
+
+.change.positive::before {
+    content: '▲ ';
+}
+
+.change.negative::before {
+    content: '▼ ';
+}
+
+/* Market Cap */
+.market-cap {
+    color: #999;
+}
+
+/* Buy Button */
+.btn-buy {
+    background: #0ea5e9;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-buy:hover {
+    background: #0284c7;
+    transform: translateY(-2px);
+}
+
+/* Animation for price changes */
+@keyframes priceUp {
+    0% { background: transparent; }
+    50% { background: rgba(16, 185, 129, 0.2); }
+    100% { background: transparent; }
+}
+
+@keyframes priceDown {
+    0% { background: transparent; }
+    50% { background: rgba(239, 68, 68, 0.2); }
+    100% { background: transparent; }
+}
+
+.price-up {
+    animation: priceUp 0.5s ease;
+}
+
+.price-down {
+    animation: priceDown 0.5s ease;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .nav-menu {
+        display: none;
+    }
+    
+    .market-table {
+        font-size: 13px;
+    }
+    
+    .market-table th,
+    .market-table td {
+        padding: 15px 10px;
+    }
+    
+    .market-header h1 {
+        font-size: 28px;
+    }
+}
+
+
+/* Coin Icon with Image Support */
+.coin-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.coin-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* Holdings Section */
+.holdings-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+@media (max-width: 768px) {
+    .holdings-section {
+        padding: 15px;
+    }
+}

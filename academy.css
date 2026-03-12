@@ -1,0 +1,360 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0f0f0f;
+    color: white;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navbar */
+.navbar {
+    background: #1a1a1a;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    display: block;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #999;
+    font-weight: 600;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.nav-menu a.active,
+.nav-menu a:hover {
+    color: #0ea5e9;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-masuk {
+    padding: 10px 25px;
+    text-decoration: none;
+    color: #0ea5e9;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: all 0.3s;
+}
+
+.btn-masuk:hover {
+    background: rgba(14, 165, 233, 0.1);
+}
+
+.btn-daftar {
+    padding: 10px 25px;
+    background: #0ea5e9;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: all 0.3s;
+}
+
+.btn-daftar:hover {
+    background: #0284c7;
+    transform: translateY(-2px);
+}
+
+/* Hero Academy */
+.hero-academy {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 80px 0;
+    text-align: center;
+}
+
+.hero-academy h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero-academy p {
+    font-size: 20px;
+    opacity: 0.9;
+}
+
+/* Categories */
+.categories {
+    padding: 40px 0;
+    background: #1a1a1a;
+}
+
+.category-tabs {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 12px 30px;
+    background: #252525;
+    color: #999;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.tab-btn:hover {
+    background: #333;
+    color: white;
+}
+
+.tab-btn.active {
+    background: #0ea5e9;
+    color: white;
+}
+
+/* Courses Section */
+.courses-section {
+    padding: 60px 0;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.course-card {
+    background: #1a1a1a;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: 1px solid #252525;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border-color: #0ea5e9;
+}
+
+.course-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.course-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.course-content {
+    padding: 25px;
+}
+
+.course-level {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.level-beginner {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+}
+
+.level-intermediate {
+    background: rgba(14, 165, 233, 0.2);
+    color: #0ea5e9;
+}
+
+.level-advanced {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+.course-content h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.course-content p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.course-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid #252525;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.course-duration {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.course-lessons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Learning Path */
+.learning-path {
+    padding: 80px 0;
+    background: #1a1a1a;
+}
+
+.learning-path h2 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.learning-path .subtitle {
+    text-align: center;
+    color: #999;
+    font-size: 18px;
+    margin-bottom: 50px;
+}
+
+.path-timeline {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.path-item {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.path-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: 70px;
+    width: 2px;
+    height: calc(100% + 10px);
+    background: linear-gradient(180deg, #0ea5e9, transparent);
+}
+
+.path-number {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    flex-shrink: 0;
+    box-shadow: 0 5px 15px rgba(14, 165, 233, 0.3);
+}
+
+.path-content {
+    flex: 1;
+    background: #252525;
+    padding: 20px 25px;
+    border-radius: 10px;
+    transition: all 0.3s;
+}
+
+.path-item:hover .path-content {
+    background: #2a2a2a;
+    transform: translateX(5px);
+}
+
+.path-content h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.path-content p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .nav-menu {
+        display: none;
+    }
+    
+    .hero-academy h1 {
+        font-size: 36px;
+    }
+    
+    .hero-academy p {
+        font-size: 16px;
+    }
+    
+    .courses-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .learning-path h2 {
+        font-size: 28px;
+    }
+    
+    .path-item {
+        gap: 15px;
+    }
+    
+    .path-number {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+    
+    .path-item:not(:last-child)::after {
+        left: 25px;
+    }
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academy - Belajar Cryptocurrency & Trading</title>
+    <link rel="stylesheet" href="academy.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <svg width="50" height="50" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="25" cy="25" r="23" fill="#0ea5e9" stroke="#fff" stroke-width="2"/>
+                        <path d="M15 30 L25 15 L35 30 M20 25 L30 25" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="market.html">MARKET</a></li>
+                <li><a href="academy.html" class="active">ACADEMY</a></li>
+                <li><a href="berita.html">BERITA</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="auth.html" class="btn-masuk">MASUK</a>
+                <a href="signup.html" class="btn-daftar">DAFTAR</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-academy">
+        <div class="container">
+            <h1>Crypto Academy</h1>
+            <p>Pelajari dasar-dasar cryptocurrency dan trading dari nol hingga mahir</p>
+        </div>
+    </section>
+
+    <!-- Course Categories -->
+    <section class="categories">
+        <div class="container">
+            <div class="category-tabs">
+                <button class="tab-btn active" onclick="filterCourses('all')">Semua</button>
+                <button class="tab-btn" onclick="filterCourses('beginner')">Pemula</button>
+                <button class="tab-btn" onclick="filterCourses('intermediate')">Menengah</button>
+                <button class="tab-btn" onclick="filterCourses('advanced')">Lanjutan</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Grid -->
+    <section class="courses-section">
+        <div class="container">
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Akan diisi oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Path -->
+    <section class="learning-path">
+        <div class="container">
+            <h2>Jalur Pembelajaran</h2>
+            <p class="subtitle">Ikuti langkah demi langkah untuk menjadi trader profesional</p>
+            
+            <div class="path-timeline">
+                <div class="path-item">
+                    <div class="path-number">1</div>
+                    <div class="path-content">
+                        <h3>Dasar Cryptocurrency</h3>
+                        <p>Pelajari apa itu crypto, blockchain, dan cara kerjanya</p>
+                    </div>
+                </div>
+                
+                <div class="path-item">
+                    <div class="path-number">2</div>
+                    <div class="path-content">
+                        <h3>Wallet & Security</h3>
+                        <p>Cara menyimpan crypto dengan aman dan mengelola wallet</p>
+                    </div>
+                </div>
+                
+                <div class="path-item">
+                    <div class="path-number">3</div>
+                    <div class="path-content">
+                        <h3>Trading Dasar</h3>
+                        <p>Memahami order, chart, dan strategi trading sederhana</p>
+                    </div>
+                </div>
+                
+                <div class="path-item">
+                    <div class="path-number">4</div>
+                    <div class="path-content">
+                        <h3>Analisis Teknikal</h3>
+                        <p>Belajar membaca chart, indikator, dan pattern</p>
+                    </div>
+                </div>
+                
+                <div class="path-item">
+                    <div class="path-number">5</div>
+                    <div class="path-content">
+                        <h3>Risk Management</h3>
+                        <p>Mengelola risiko dan portfolio dengan bijak</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="academy.js"></script>
+</body>
+</html>

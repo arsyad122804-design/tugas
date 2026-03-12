@@ -1,0 +1,17 @@
+{
+  "name": "crypto-landing-page",
+  "version": "1.0.0",
+  "description": "Landing page untuk aplikasi investasi cryptocurrency",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -p 8000 -o",
+    "dev": "npx live-server --port=8000"
+  },
+  "keywords": [
+    "crypto",
+    "landing-page",
+    "cryptocurrency"
+  ],
+  "author": "",
+  "license": "MIT"
+}

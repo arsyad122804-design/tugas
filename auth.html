@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Tradex</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Left Side - Welcome -->
+        <div class="auth-left">
+            <div class="welcome-content">
+                <h1>Hello welcome to tradex<br>the trading platfrom</h1>
+                <p class="subtitle">don't have a account ?</p>
+                <button class="btn-signup" onclick="window.location.href='signup.html'">sign up</button>
+                
+                <div class="illustration">
+                    <img src="trading-illustration.png" alt="Trading Illustration" id="illustration">
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Sign In Form -->
+        <div class="auth-right" id="signinForm">
+            <div class="form-container">
+                <h2>sign in</h2>
+                
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <input type="email" placeholder="email" class="form-input" id="loginEmail" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="password-wrapper">
+                            <input type="password" placeholder="password" class="form-input" id="loginPassword" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword()">
+                                <span id="eyeIcon">👁️</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="forgot-password">
+                        <a href="#">forgot password ?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-login">login</button>
+                    
+                    <div class="back-to-signin">
+                        <p>Don't have an account? <a href="signup.html">Sign up</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Right Side - Sign Up Form (Hidden by default) -->
+        <div class="auth-right hidden" id="signupForm">
+            <div class="form-container">
+                <h2>sign up</h2>
+                
+                <form>
+                    <div class="form-group">
+                        <input type="text" placeholder="full name" class="form-input">
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="email" placeholder="email" class="form-input">
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="password-wrapper">
+                            <input type="password" placeholder="password" class="form-input" id="signupPassword">
+                            <button type="button" class="toggle-password" onclick="toggleSignupPassword()">
+                                <span id="eyeIcon2">👁️</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="password" placeholder="confirm password" class="form-input">
+                    </div>
+                    
+                    <button type="submit" class="btn-login">sign up</button>
+                    
+                    <div class="back-to-signin">
+                        <a href="#" onclick="showSignin()">Already have an account? Sign in</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>
